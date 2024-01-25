@@ -8,32 +8,25 @@ More information: https://registry.terraform.io/providers/tencentcloudstack/tenc
 
 ### Example of correct usage
 ```
-resource "tencentcloud_instance" "foo" {
-  instance_name     = "name"
-  availability_zone = "ap-guangzhou-x"
-  image_id          = "xxx"
-  instance_type     = "xxx"
-  system_disk_type  = "CLOUD_PREMIUM"
-  data_disks {
-    data_disk_type = "CLOUD_PREMIUM"
-    data_disk_size = 50
-    delete_with_instance = true
-  }
+resource "tencentcloud_security_group_rule" "sglab_1" {
+  security_group_id = tencentcloud_security_group.sglab_1.id
+  type              = "ingress"
+  cidr_ip           = "10.0.0.0/16"
+  ip_protocol       = "TCP"
+  port_range        = "80"
+  policy            = "ACCEPT"
+  description       = "favourite sg rule_1"
 }
 ```
 ### Example of exception
 ```
-resource "tencentcloud_instance" "foo" {
-  instance_name     = "name"
-  availability_zone = "ap-guangzhou-x"
-  image_id          = "xxx"
-  instance_type     = "xxx"
-  system_disk_type  = "CLOUD_PREMIUM"
-  data_disks {
-    data_disk_type = "CLOUD_PREMIUM"
-    data_disk_size = 50
-    delete_with_instance = false
-  }
-  allocate_public_ip = true
+resource "tencentcloud_security_group_rule" "sglab_1" {
+  security_group_id = tencentcloud_security_group.sglab_1.id
+  type              = "ingress"
+  cidr_ip           = "0.0.0.0/0"
+  ip_protocol       = "TCP"
+  port_range        = "80"
+  policy            = "ACCEPT"
+  description       = "favourite sg rule_1"
 }
 ```
