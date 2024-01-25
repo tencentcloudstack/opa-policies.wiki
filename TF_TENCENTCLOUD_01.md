@@ -2,7 +2,7 @@
 `tencentcloud_instance`
 
 ### Description
-Ensures that CVM are using `delete_with_instance` by checking that the uniform_bucket_level_access property is set and is true.
+Ensures that CVM are using `delete_with_instance` and is true.
 > In order to release data disks when the instance is deleted.
 
 More information: https://registry.terraform.io/providers/tencentcloudstack/tencentcloud/latest/docs/resources/instance
